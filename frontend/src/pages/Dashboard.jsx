@@ -1,6 +1,7 @@
 import {useNavigate} from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import "./Dashboard.css";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -143,7 +144,7 @@ const updateTask = async (taskId) => {
   }
 }
   return (
-  <div>
+  <div className="dashboard-container">
     <h2>Welcome to your Dashboard!</h2>
     <button onClick={handleLogout}>Logout</button>
 
@@ -159,7 +160,7 @@ const updateTask = async (taskId) => {
 
 tasks.map(task => (
 
-  <div key={task.id}>
+  <div key={task.id} className="task-card">
 
     {editingTaskId === task.id ? (
 
@@ -198,10 +199,10 @@ tasks.map(task => (
 
       <div>
 
-        <h3>{task.title}</h3>
+        <h3 className="task-title">{task.title}</h3>
 
-        <p>{task.description}</p>
-
+        <p className="task-desc">{task.description} </p>
+<div className="task-buttons">
         <button
           onClick={() => {
             setEditingTaskId(task.id);
@@ -219,7 +220,7 @@ tasks.map(task => (
         >
           Delete
         </button>
-
+</div>
       </div>
 
     )}
@@ -231,7 +232,7 @@ tasks.map(task => (
     )}
 
   </div>
-<div>
+<div className="add-task-form">
   <h2>Add New Task</h2>
 
 <input

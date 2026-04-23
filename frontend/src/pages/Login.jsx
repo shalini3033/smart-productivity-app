@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
+import "./Login.css";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -56,29 +57,46 @@ if (response.ok) {
   }
 };
 
-  return (
-    <div>
+ return (
+  <div className="login-container">
+
+    <div className="login-box">
+
       <h2>Login</h2>
+
       <form onSubmit={handleLogin}>
+
         <input
           type="text"
           placeholder="Enter Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-        /><br />
+        />
+
         <input
           type="password"
           placeholder="Enter Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-        /><br />
-        <button type="submit">Login</button>
+        />
+
+        <button type="submit">
+          Login
+        </button>
+
       </form>
+
       <p>
-        Don't have an account? <Link to="/register">Register</Link>
+        Don't have an account?{" "}
+        <Link to="/register">
+          Register
+        </Link>
       </p>
+
     </div>
-  );
+
+  </div>
+);
 }
 
 export default Login;
