@@ -1,0 +1,48 @@
+# ========================
+# Spring Boot
+# ========================
+
+target/
+*.log
+*.class
+
+# Maven
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Eclipse
+.metadata/
+.classpath
+.project
+.settings/
+
+# IntelliJ / VS Code
+.idea/
+.vscode/
+
+# ========================
+# React
+# ========================
+
+node_modules/
+build/
+
+# ========================
+# Environment
+# ========================
+
+.env
+
+# ========================
+# OS Files
+# ========================
+
+.DS_Store
+Thumbs.db
+
+# ========================
+# Logs
+# ========================
+
+logs/
+*.log
