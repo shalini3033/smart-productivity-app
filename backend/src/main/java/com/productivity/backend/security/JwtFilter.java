@@ -57,7 +57,6 @@ public class JwtFilter extends OncePerRequestFilter {
             }
         }
 
-        // ✅ THIS IS THE MISSING PART
         if (username != null &&
                 SecurityContextHolder
                         .getContext()

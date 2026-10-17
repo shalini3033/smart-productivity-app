@@ -76,9 +76,9 @@ public class TaskService {
 	                    .orElseThrow(() ->
 	                            new RuntimeException("Task not found"));
 
+//	    if (task.getUser().getId() != user.getId()) {
 	    // Safety check
-	    if (task.getUser().getId() != user.getId()) {
-
+	    if(!java.util.Objects.equals(task.getUser().getId(),user.getId())) {
 	        throw new RuntimeException(
 	                "Not authorized to update this task");
 	    }
@@ -103,9 +103,9 @@ public class TaskService {
 	                    .findById(taskId)
 	                    .orElseThrow(() ->
 	                            new RuntimeException("Task not found"));
-
-	    if (task.getUser().getId() != user.getId()) {
-
+//	    if (task.getUser().getId() != user.getId()) {
+	    //this handles boxing safely
+	    if(!java.util.Objects.equals(task.getUser().getId(),user.getId())) {
 	        throw new RuntimeException(
 	                "Not authorized to delete this task");
 	    }
@@ -114,7 +114,7 @@ public class TaskService {
 	}
    
    //delete task
-   
+   //not used 
    public String deleteTask(Long taskId) {
 	   
 	   if (!taskRepository.existsById(taskId)) {
@@ -122,10 +122,9 @@ public class TaskService {
 	    }else {
 	    	taskRepository.deleteById(taskId);
 	    	return "Task deleted successfully";
-	    }
-	   
+	    } 
    }
-   
+  //update method, which updates a task by ID without checking user ownership.
    public Task updateTask(Long taskId, Task updatedTask) {
 
 	    Task existingTask = taskRepository.findById(taskId)
@@ -139,9 +138,28 @@ public class TaskService {
 	    return taskRepository.save(existingTask);
 	}
 
+public Task getTaskByIdForUser(Long taskId, String email) {
+
+    User user = getUserFromEmail(email);
+
+    Task task = taskRepository.findById(taskId)
+            .orElseThrow(() ->
+                    new RuntimeException("Task not found"));
+
+    if (task.getUser().getId() != user.getId()) {
+        throw new RuntimeException(
+                "Not authorized to view this task");
+    }
+
+    return task;
+}
+
+//not usingthis as any user can access any task id
+/*
 	public Task getTaskById(Long taskId) {
 		return taskRepository.findById(taskId).orElseThrow(() ->
         new UserNotFoundException("Task not found"));
 	}
-   
+
+   */
 }

@@ -24,7 +24,7 @@ public class UserController {
     	
     	if(result.hasErrors()) {
     		FieldError error = result.getFieldError();
-    		
+    		System.out.println("coming here");
     		return ResponseEntity.badRequest().body(error.getDefaultMessage());
     	}
         String response = userService.registerUser(user);

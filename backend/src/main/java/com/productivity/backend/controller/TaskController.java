@@ -4,6 +4,7 @@ import com.productivity.backend.model.Task;
 import com.productivity.backend.security.JwtUtil;
 import com.productivity.backend.service.TaskService;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/tasks")
+@SecurityRequirement(name = "bearerAuth")
 @CrossOrigin(origins = "http://localhost:3000")
 
 public class TaskController {
@@ -84,9 +86,11 @@ public class TaskController {
     
     @GetMapping("/{taskId}")
     public Task getTaskById(
-            @PathVariable Long taskId) {
+            @PathVariable Long taskId,
+            HttpServletRequest request) {
+    	 String email = getEmailFromToken(request);
 
-        return taskService.getTaskById(taskId);
+    	    return taskService.getTaskByIdForUser(taskId, email);
     }
     
     //common 

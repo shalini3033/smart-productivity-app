@@ -19,22 +19,32 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-
+     System.out.println("SS1");
         http
             .csrf(csrf -> csrf.disable())
             .cors(cors -> {})
 
+//            .authorizeHttpRequests(auth -> auth
+//
+//                // Allow login & register
+//                .requestMatchers(
+//                        "/register",
+//                        "/login"
+//                ).permitAll()
+//
+//                // All other APIs require token
+//                .anyRequest().authenticated()
+//            )
             .authorizeHttpRequests(auth -> auth
-
-                // Allow login & register
-                .requestMatchers(
-                        "/register",
-                        "/login"
-                ).permitAll()
-
-                // All other APIs require token
-                .anyRequest().authenticated()
-            )
+            	    .requestMatchers(
+            	        "/register",
+            	        "/login",
+            	        "/v3/api-docs/**",
+            	        "/swagger-ui/**",
+            	        "/swagger-ui.html"
+            	    ).permitAll()
+            	    .anyRequest().authenticated()
+            	)
 
             // Add JWT Filter here
             .addFilterBefore(

@@ -53,6 +53,8 @@ public class UserServiceImpl implements UserService {
             String storedHashedPassword =
                     existingUser.get().getPassword();
 
+//passwordEncoder do hashing using bcrypt and add salt this bcrypt is slow algo 
+//so that hacker cannot do brute fastly 
             if (passwordEncoder.matches(
                     user.getPassword(),
                     storedHashedPassword)) {
